@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Tour Xplore</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicons -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,700|Raleway:100,200,300,400,500,600,700,800,900"
+        rel="stylesheet">
+
+    <!-- Vendor CSS File -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="vendor/slick/slick.css" rel="stylesheet">
+    <link href="vendor/slick/slick-theme.css" rel="stylesheet">
+    <link href="vendor/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Main Stylesheet File -->
+    <link href="css/hover-style.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .main_category {
+            display: flex;
+            height: 80vh;
+            /* margin-top: 30vh; */
+            width: 95vw !important;
+            margin-right: 0 !important;
+        }
+
+        .category_container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2vw !important;
+            margin-left: 0 !important;
+            width: 100%;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3vw;
+            justify-content: center;
+            align-items: center;
+            width: 95vw;
+            margin-left: 5vh !important;
+        }
+
+        .categories_card {
+            background: #eee;
+            height: 30vh;
+            width: 18vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1vh;
+            border-radius: 50%;
+            box-shadow: 1vh 1vh 1vh 1vh;
+        }
+
+        .Frequently_Visited_Card {
+            background: #eee;
+            height: 30vh;
+            width: 18vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1vh;
+            border-radius: 6%;
+            box-shadow: 1vh 1vh 1vh 1vh;
+        }
+
+        .Frequently_Visited_Card .image img {
+            height: 20vh;
+            width: 12vw;
+            border-radius: 6%;
+        }
+
+        .image img {
+            height: 20vh;
+            width: 12vw;
+            border-radius: 50%;
+        }
+
+        .image {
+            margin-top: 2vh;
+            width: fit-content;
+        }
+
+        .card_info {
+            display: flex;
+            justify-content: center;
+            font-weight: bold;
+            color: black;
+            font-size: 1vw;
+            width: 20vw;
+        }
+
+        .phone:hover {
+            position: absolute !important;
+            /* !important means this effect will only for this page */
+            color: #00CED1;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .pop_up {
+            list-style-type: none;
+            border: 2px solid black;
+            border-radius: 12%;
+            border-width: 0.8vh;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .pop_up li a {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px 10px;
+            color: black;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .pop_up li a:hover {
+            background-color: black;
+            color: #00CED1;
+        }
+
+        .no-popup .pop_up {
+            display: none !important;
+        }
+
+        .phone .pop_up {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 10%;
+            background: white;
+            z-index: 100;
+        }
+
+        .phone:hover .pop_up {
+            display: block;
+        }
+
+        .fa-arrow-right {
+            padding-right: 1vh;
+        }
+
+        .H3 {
+            padding-bottom: 1.2vh;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section Start -->
+    <header id="header">
+        <a href="home.html" class="logo"><img src="img/final_logo.png" alt="logo" height="100px" width="200px"></a>
+        <div class="phone"><i class="fa fa-user"></i>User
+            <ul class="pop_up">
+                <li>
+                    <a href="index.html">Login</a>
+                </li>
+                <li>
+                    <a href="index.html">LogOut</a>
+                </li>
+            </ul>
+        </div>
+        <div class="mobile-menu-btn"><i class="fa fa-bars"></i></div>
+        <nav class="main-menu top-menu">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- About Section Start -->
+    <div id="about">
+        <div>
+            <div class="main_category" style="margin-top: -1vh;">
+                <div class="category_container">
+                    <h1 style="text-transform:capitalize;margin-bottom: 5vh;">Place To Visit</h1>
+                    <div class="categories" id="place_main_catcard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About Section End -->
+
+    <div id="rooms">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hotels And Villas</h2>
+                <p>
+                    Explore a handpicked selection of hotels and villas that offer comfort, convenience, and excellent
+                    service for every kind of traveler.
+                </p>
+            </div>
+            <div class="row" id="row">
+            </div>
+        </div>
+    </div>
+    <div id="amenities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hotels & Amenities</h2>
+                <p>
+                    Explore a handpicked selection of hotels and villas that offer comfort, convenience, and excellent
+                    service for every kind of traveler.
+                </p>
+            </div>
+            <div class="row" id="amenity_container"></div>
+        </div>
+    </div>
+    <!-- Footer Section Start -->
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="social">
+                        <a href="">
+                            <li class="fa fa-instagram"></li>
+                        </a>
+                        <a href="">
+                            <li class="fa fa-twitter"></li>
+                        </a>
+                        <a href="">
+                            <li class="fa fa-facebook-f"></li>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <ul>
+                        <li><a href="">Home</a></li>
+                        <li><a href="">About</a></li>
+                        <li><a href="">Terms</a></li>
+                        <li><a href="">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12">
+                    <p>Copyright &#169; <a href="#">Monani Jenil</a> All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer Section End -->
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+    <script>
+        async function fetchdata() {
+            const response = await fetch(`http://localhost:3000/api/hotels/hotels`);
+            const data = await response.json();
+            return data;
+        }
+        async function renderdata() {
+            const data = await fetchdata();
+            const data1 = data.filter((item) => {
+                return item.cat_id === Number(cat_id);
+            });
+            // console.log(data1);
+            const main_card = document.getElementById('row');
+            data1.forEach(Data => {
+                const room_row = document.createElement('div');
+                room_row.classList.add('col-md-12');
+                room_row.classList.add('room');
+                const after_room_row = document.createElement('div');
+                after_room_row.classList.add('row'); // it is used to add class to element
+                const room_img_cont = document.createElement('div');
+                room_img_cont.classList.add('col-md-6');
+                const room_img = document.createElement('div');
+                room_img.classList.add('room-img');
+                const img = document.createElement('img');
+                img.src = `../uploads/${Data.room_img}`;
+                img.width = 400;
+                const after_room_img = document.createElement('div');
+                after_room_img.classList.add('col-md-6');
+                room_des = document.createElement('div');
+                room_des.classList.add('room-des');
+                const h3 = document.createElement('h3');
+                h3.classList.add('H3');
+                h3.textContent = Data.hotel_name;
+                const h4 = document.createElement('h4');
+                h4.textContent = `₹ ${Data.room_price}/ Night`;
+                const room_size = document.createElement('ul');
+                room_size.classList.add('room-size');
+                const li = document.createElement('li');
+                const i = document.createElement('i');
+                i.classList.add('fa');
+                i.classList.add('fa-arrow-right');
+                li.textContent = `Beds: ${Data.room_type}`;
+                room_size.appendChild(i);
+                room_size.appendChild(li);
+                ul_room_icon = document.createElement('ul');
+                ul_room_icon.classList.add('room-icon');
+                const li_room_icon = document.createElement('li');
+                li_room_icon.classList.add('icon-1');
+                ul_room_icon.appendChild(li_room_icon);
+                const room_link = document.createElement('div');
+                room_link.classList.add('room-link');
+                const a = document.createElement('a');
+                a.href = "booking.html";
+                a.textContent = "Book Now";
+                main_card.appendChild(room_row);
+                room_row.appendChild(after_room_row);
+                after_room_row.appendChild(room_img_cont);
+                room_img_cont.appendChild(room_img);
+                room_img.appendChild(img);
+                after_room_row.appendChild(after_room_img);
+                after_room_img.appendChild(room_des);
+                room_des.appendChild(h3);
+                room_des.appendChild(h4);
+                room_des.appendChild(room_size);
+                room_des.appendChild(ul_room_icon);
+                room_des.appendChild(room_link);
+                room_link.appendChild(a);
+            })
+        }
+        renderdata();
+    </script>
+    <script>
+        var cat_id;
+        cat_id = localStorage.getItem('id');
+        async function fetchdata() {
+            const response = await fetch(`http://localhost:3000/api/places/category/${cat_id}`);
+            const data = await response.json();
+            return data;
+        }
+
+        async function renderdata() {
+            const data = await fetchdata();
+            const main_card = document.getElementById('place_main_catcard');
+            data.forEach(Data => {
+                const cat_card_div = document.createElement('div');
+                cat_card_div.classList.add('Frequently_Visited_Card');
+                const img_cont = document.createElement('div');
+                img_cont.classList.add('image'); // it is used to add class to element
+                const text_cont = document.createElement('div');
+                text_cont.classList.add('card_info');
+                const img = document.createElement('img');
+                const text = document.createElement('span');
+                text.textContent = Data.name;
+                img.src = `../uploads/${Data.img}`;
+                main_card.appendChild(cat_card_div);
+                cat_card_div.appendChild(img_cont);
+                img_cont.appendChild(img);
+                cat_card_div.appendChild(text_cont);
+                text_cont.appendChild(text);
+            })
+        }
+        renderdata();
+
+    </script>
+
+    <script>
+        var id = 0;
+        async function fetchdata() {
+            const response = await fetch("http://localhost:3000/api/hotel-amenities-full");
+            const data_new = await response.json();
+            return data_new;
+        }
+        async function renderdata() {
+            const data_new = await fetchdata();
+            const data1 = data_new.filter((item) => {
+                return item.cat_id === Number(cat_id);
+            });
+            console.log(data1);
+            const main_div = document.getElementById('amenity_container');
+            data1.forEach(Data => {
+                const amenity_card_div = document.createElement('div');
+                amenity_card_div.classList.add('col-md-3');
+                amenity_card_div.classList.add('col-sm-6');
+                const amenity_item_div = document.createElement('div');
+                amenity_item_div.classList.add('item');
+                const img_i = document.createElement('i');
+                img_i.classList.add('icon'); // it is used to add class to element
+                img_i.classList.add(`icon-${id + 1}`); // need to update here id+1 is not working
+                const amenity_heading = document.createElement('h3');
+                const para = document.createElement('p');
+                amenity_heading.textContent = Data.amenity_name;
+                para.textContent = Data.amenity_text;
+                main_div.appendChild(amenity_card_div);
+                amenity_card_div.appendChild(amenity_item_div);
+                amenity_item_div.appendChild(img_i);
+                amenity_item_div.appendChild(amenity_heading);
+                amenity_item_div.appendChild(para);
+            })
+        }
+        renderdata();
+    </script>
+    <script>
+        const hamburger = document.querySelector('.mobile-menu-btn');
+        const phone = document.querySelector('.phone');
+
+        hamburger.addEventListener('click', function () {
+            phone.classList.add('no-popup');
+        });
+
+        // If you want to re-enable it on mouseleave
+        phone.addEventListener('mouseleave', function () {
+            phone.classList.remove('no-popup');
+        });
+    </script>
+    <!-- Vendor JavaScript File -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/jquery/jquery-migrate.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/easing/easing.min.js"></script>
+    <script src="vendor/stickyjs/sticky.js"></script>
+    <script src="vendor/superfish/hoverIntent.js"></script>
+    <script src="vendor/superfish/superfish.min.js"></script>
+    <script src="vendor/wow/wow.min.js"></script>
+    <script src="vendor/slick/slick.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="vendor/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Booking Javascript File -->
+    <script src="js/booking.js"></script>
+    <script src="js/jqBootstrapValidation.min.js"></script>
+
+    <!-- Main Javascript File -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

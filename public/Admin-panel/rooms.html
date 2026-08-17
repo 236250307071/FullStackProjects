@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Room</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .main_cont {
+        display: flex;
+        width: 100vw;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        gap: 10vh;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      gap: 2vh;
+    }
+
+    input {
+      padding-left: 1vh;
+      height: 5.6vh;
+      width: 20vw;
+      border-radius: 0.8vh;
+    }
+    .head_cont {
+        display: flex;
+        margin-top: 7vh;
+        font-weight: bolder;
+    }
+
+    .body_cont {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .two_input {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5vw;
+
+    }
+
+    .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        font-size: 100%;
+        
+    }
+
+    .btn button {
+        width: 12vw;
+        border-radius: 2vh;
+        height: 5vh;
+        font-weight: 700;
+        color: black;
+    }
+
+    .btn button:hover {
+        box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+        cursor: pointer;
+    }
+
+    .input_combo {
+        display: flex;
+        flex-direction: column;
+        
+    }
+</style>
+
+<body>
+    <div class="main_cont">
+        <div class="head_cont">
+            <h2>Add New Room</h2>
+        </div>
+        <div class="body_cont">
+            <form id="roomForm" enctype="multipart/form-data">
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="type">Room Type:</label><br>
+                        <input type="text" name="type" id="type" required><br><br>
+                    </div>
+                    <div class="input_combo">
+                        <label for="price">Price:</label><br>
+                        <input type="number" name="price" id="price" required><br><br>
+                    </div>
+                </div>
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="tax">Tax:</label><br>
+                        <input type="number" name="tax" id="tax" required><br><br>
+                    </div>
+                    <div class="input_combo">
+                        <label for="img">Room Image:</label><br>
+                        <input type="file" name="img" id="img" accept="image/*"><br><br>
+                    </div>
+                </div>
+                <div class="btn">
+                    <button type="submit">Add Room</button>
+                </div>
+            </form>
+        </div>
+        <div class="msg_cont">
+            <p id="message"></p>
+        </div>
+    </div>
+    <script>
+        document.getElementById("roomForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+
+            fetch("/api/rooms", {
+                method: "POST",
+                body: formData
+            })
+                .then(res => res.ok ? res.json() : Promise.reject("Failed to add room"))
+                .then(() => {
+                    document.getElementById("message").textContent = "Room added successfully!";
+                    this.reset();
+                })
+                .catch(err => {
+                    document.getElementById("message").textContent = "Error: " + err;
+                });
+        });
+    </script>
+</body>
+
+</html>

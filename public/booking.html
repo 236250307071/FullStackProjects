@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tour Xplore</title>
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <meta charset="utf-8">
+
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicons -->
+    <title>Tour Xplore</title>
+    <link href="img/favicon.ico" rel="icon">
+
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,700|Raleway:100,200,300,400,500,600,700,800,900"
+        rel="stylesheet">
+
+    <!-- Vendor CSS File -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="vendor/slick/slick.css" rel="stylesheet">
+    <link href="vendor/slick/slick-theme.css" rel="stylesheet">
+    <link href="vendor/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Main Stylesheet File -->
+    <link href="css/hover-style.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .main_container {
+            display: flex;
+            width: 98vw;
+            align-items: center;
+            height: 135vh;
+            flex-direction: column;
+            gap: 10vh;
+
+        }
+
+        .msg_cont {
+            font-weight: bold;
+            font-size: 5vh;
+            margin-top: 2vh;
+            color: green;
+            text-transform: capitalize;
+        }
+
+        .head_container {
+            display: flex;
+            margin-top: 7vh;
+            font-weight: bolder;
+        }
+
+        .body_container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .two_input {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10vw;
+
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            gap: 6vh;
+        }
+
+        textarea {
+            padding-top: 1.8vh;
+            padding-left: 1vh;
+            height: 5.6vh;
+            width: 20vw;
+            border-radius: 0.8vh;
+        }
+
+        input {
+            padding-left: 1vh;
+            height: 5.6vh;
+            width: 20vw;
+            border-radius: 0.8vh;
+        }
+
+        select {
+            width: 20vw;
+            height: 5.6vh;
+            border-radius: 0.8vh;
+            padding-left: 0.5vh;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            font-size: 100%;
+            margin-top: -3vh;
+        }
+
+        .btn button {
+            width: 12vw;
+            border-radius: 2vh;
+            height: 5vh;
+            font-weight: 700;
+            color: black;
+        }
+
+        .btn button:hover {
+            box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+            cursor: pointer;
+        }
+
+        .input_combo {
+            display: flex;
+            flex-direction: column;
+            gap: 1vh;
+        }
+
+        .phone:hover {
+            position: absolute !important;
+            /* !important means this effect will only for this page */
+            color: #00CED1;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .pop_up {
+            list-style-type: none;
+            border: 2px solid black;
+            border-radius: 12%;
+            border-width: 0.8vh;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .pop_up li a {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px 10px;
+            color: black;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .pop_up li a:hover {
+            background-color: black;
+            color: #00CED1;
+        }
+
+        .no-popup .pop_up {
+            display: none !important;
+        }
+
+        .phone .pop_up {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 10%;
+            background: white;
+            z-index: 100;
+        }
+
+        .phone:hover .pop_up {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header">
+        <a href="home.html" class="logo"><img src="img/final_logo.png" alt="logo" height="100px" width="200px"></a>
+        <div class="phone">
+            <i class="fa fa-user"></i>User
+            <ul class="pop_up">
+                <li>
+                    <a href="index.html">Login</a>
+                </li>
+                <li>
+                    <a href="sign_up.html">LogOut</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="mobile-menu-btn">
+            <i class="fa fa-bars"></i>
+        </div>
+        <nav class="main-menu top-menu">
+            <ul>
+                <li class="active"><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="main_container">
+        <div class="head_container">
+            <h1>Book Your Journey</h1>
+        </div>
+        <div class="body_container">
+            <form id="visitorForm">
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="first_name">First Name:</label>
+                        <input type="text" id="first_name" placeholder="First Name" required>
+                    </div>
+                    <div class="input_combo">
+                        <label for="last_name">Last Name:</label>
+                        <input type="text" id="last_name" placeholder="Last Name">
+                    </div>
+                </div>
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="checkin">Check-In</label>
+                        <input type="date" id="checkin" required>
+                    </div>
+                    <div class="input_combo">
+                        <label for="checkout">Check-Out</label>
+                        <input type="date" id="checkout" required>
+                    </div>
+                </div>
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="adult">Adult</label>
+                        <input type="number" id="adult" placeholder="Adults">
+                    </div>
+                    <div class="input_combo">
+                        <label for="kid">Kid</label>
+                        <input type="number" id="kid" placeholder="Kids">
+                    </div>
+                </div>
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="mobile">Mobile</label>
+                        <input type="text" id="mobile" placeholder="Mobile">
+                    </div>
+                    <div class="input_combo">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Email">
+                    </div>
+                </div>
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="special_request">Special_Request</label>
+                        <textarea id="special_request" placeholder="Special Requests"></textarea>
+                    </div>
+                    <div class="input_combo">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="City">
+                    </div>
+                </div>
+                <div class="two_input">
+                    <div class="input_combo">
+                        <label for="aadhar_no">Aadhar No</label>
+                        <input type="text" id="aadhar_no" placeholder="Aadhar No">
+                    </div>
+                    <div class="input_combo">
+                        <label for="hotelSelect">Hotel:</label>
+                        <select id="hotelSelect" required>
+                            <option value="">-- Select Hotel --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="btn">
+                    <button type="submit" id="submit">Book Journey</button>
+                </div>
+            </form>
+            <div class="msg_cont">
+                <p id="message"></p>
+            </div>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="social">
+                        <a href="">
+                            <li class="fa fa-instagram"></li>
+                        </a>
+                        <a href="">
+                            <li class="fa fa-twitter"></li>
+                        </a>
+                        <a href="">
+                            <li class="fa fa-facebook-f"></li>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <ul>
+                        <li><a href="">Home</a></li>
+                        <li><a href="">About</a></li>
+                        <li><a href="">Terms</a></li>
+                        <li><a href="">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12">
+                    <p>Copyright &#169; <a href="#">Monani Jenil</a><br> All Rights Reserved.</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer Section End -->
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+    <script>
+        const form = document.getElementById('visitorForm');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // prevent default form submission for testing
+            const Username = document.getElementById('first_name').value;
+            localStorage.setItem('username', Username);
+
+            // Optional: show success or actually submit
+            document.getElementById('message').textContent = `Thank you, ${Username}. Your journey is booked!`;
+
+            // If you want to continue submit to server, remove the e.preventDefault() above
+            // and submit via form.submit() or remove this line entirely
+        });
+    </script>
+
+    <script src="visitor.js"></script>
+    <script>
+        const hamburger = document.querySelector('.mobile-menu-btn');
+        const phone = document.querySelector('.phone');
+
+        hamburger.addEventListener('click', function () {
+            phone.classList.add('no-popup');
+        });
+
+        // If you want to re-enable it on mouseleave
+        phone.addEventListener('mouseleave', function () {
+            phone.classList.remove('no-popup');
+        });
+    </script>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/jquery/jquery-migrate.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/easing/easing.min.js"></script>
+    <script src="vendor/stickyjs/sticky.js"></script>
+    <script src="vendor/superfish/hoverIntent.js"></script>
+    <script src="vendor/superfish/superfish.min.js"></script>
+    <script src="vendor/wow/wow.min.js"></script>
+    <script src="vendor/slick/slick.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="vendor/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Booking Javascript File -->
+    <script src="js/booking.js"></script>
+    <script src="js/jqBootstrapValidation.min.js"></script>
+    <script src="js/main.js"></script>
+
+
+</body>
+
+</html>

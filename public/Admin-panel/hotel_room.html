@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Hotel Room</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .main_cont {
+            display: flex;
+            width: 98vw;
+            align-items: center;
+            margin-top: 10vh;
+            gap: 7vh;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .two_inputs {
+            display: flex;
+            gap: 20vh;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn button {
+            width: 12vw;
+            border-radius: 2vh;
+            height: 5.2vh;
+            font-weight: 700;
+            color: black;
+        }
+
+        .btn button:hover {
+            box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+            cursor: pointer;
+        }
+
+        .input_combo {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8vh;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5vh;
+        }
+
+        input {
+            padding-left: 1vh;
+            height: 5.6vh;
+            width: 20vw;
+            border-radius: 0.8vh;
+        }
+
+        select {
+            width: 20vw;
+            height: 5.6vh;
+            border-radius: 0.8vh;
+            padding-left: 0.5vh;
+        }
+
+        .msg_cont {
+            font-weight: bold;
+            font-size: 5vh;
+            /* margin-top: -10vh; */
+            color: green;
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main_cont">
+        <div class="head_cont">
+            <h1>Add Hotel Room </h1>
+        </div>
+        <div class="body_cont">
+            <form id="addForm">
+                <div class="two_inputs">
+                    <div class="input_combo">
+                        <label>Hotel:</label>
+                        <select id="hotelSelect" required>
+                            <option value="">-- Select Hotel --</option>
+                        </select>
+                        </label>
+                        <div class="input_combo">
+                            <label>Room:</label>
+                            <select id="roomSelect" required>
+                                <option value="">-- Select Room --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn">
+                    <button type="submit">Add Hotel Room</button>
+                </div>
+
+            </form>
+            <div class="msg_cont">
+                <p id="message"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="hotel-room.js"></script>
+</body>
+
+</html>

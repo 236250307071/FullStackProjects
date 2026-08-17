@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tour Xplore</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicons -->
+        <link href="img/favicon.ico" rel="icon" >
+
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,700|Raleway:100,200,300,400,500,600,700,800,900"
+      rel="stylesheet"
+    />
+
+    <!-- Vendor CSS File -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link
+      href="vendor/font-awesome/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/slick/slick.css" rel="stylesheet" />
+    <link href="vendor/slick/slick-theme.css" rel="stylesheet" />
+    <link
+      href="vendor/tempusdominus/css/tempusdominus-bootstrap-4.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Main Stylesheet File -->
+    <link href="css/hover-style.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .container_1 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 85vh;
+        width: 95vw;
+        gap: 10vh;
+      }
+
+      .Room_Image {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5vh;
+      }
+
+      .Room_Image .Image {
+        object-fit: cover;
+      }
+
+      .Room_Image .Image img {
+        height: 60vh;
+        width: 50vw;
+        border-radius: 3vw;
+      }
+      .room-link {
+        margin-top: 5vh;
+      }
+      .room-link a {
+        display: inline-block;
+        padding: 7px 30px;
+        color: lightyellow;
+        border-radius: 30px;
+        background: #222222;
+      }
+
+      .room-link a:hover {
+        color: #222222;
+        background: #00ced1;
+      }
+
+      .Room_Info {
+        display: flex;
+        gap: 4vh;
+      }
+
+      .header {
+        display: flex;
+      }
+
+      .features {
+        display: flex;
+        flex-direction: column;
+        gap: 1vh;
+      }
+
+      .comforts {
+        display: flex;
+        flex-direction: column;
+        gap: 1vh;
+      }
+
+      .entertainment {
+        display: flex;
+        flex-direction: column;
+        gap: 1vh;
+      }
+
+      .clothing {
+        display: flex;
+        flex-direction: column;
+        gap: 1vh;
+      }
+
+      .security_measures {
+        display: flex;
+        flex-direction: column;
+        width: 15vw;
+        gap: 1vh;
+      }
+
+      .parent_facility {
+        display: flex;
+        gap: 4vh;
+      }
+
+      .header1 {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        height: 10vh;
+      }
+
+      .main_room {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .facility1 {
+        display: flex;
+        flex-direction: column;
+        gap: 5vh;
+      }
+
+      .facility2 {
+        display: flex;
+        flex-direction: column;
+        gap: 5vh;
+      }
+
+      .thumbnails {
+        display: flex;
+        gap: 3vw;
+        justify-content: center;
+      }
+
+      .thumbnails img {
+        border-radius: 1.5vw;
+        height: 10vh;
+        width: 10vw;
+        object-fit: cover;
+        cursor: pointer;
+        /*this property is used to change the arrow cursor to hand cursor*/
+        border: 0.35vh solid rgb(161, 225, 230);
+        transition: transform 0.2s, border-color 0.2s;
+      }
+
+      .thumbnails img:hover {
+        transform: scale(1.1);
+        border-color: black;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="main_room">
+      <header id="header">
+        <a href="index.html" class="logo"><img src="img/final_logo.png" alt="logo" height="100px" width="200px"></a>
+        <div class="phone"><i class="fa fa-phone"></i>+1 234 567 8900</div>
+        <div class="mobile-menu-btn"><i class="fa fa-bars"></i></div>
+        <nav class="main-menu top-menu">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li class="active"><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </header>
+      <div class="header1">
+        <div class="header">
+          <h2>The Fern Leo Resort & Club</h2>
+        </div>
+      </div>
+      <div class="container_1">
+        <div class="Room_Image">
+          <div class="Image">
+            <img
+              id="MainImage"
+              src="img/state_images/junagadh/hotel_images/girnar1.webp"
+              alt=""
+            />
+          </div>
+          <div class="thumbnails">
+            <img
+              src="img/state_images/junagadh/hotel_images/girnar1.webp"
+              onclick="change_Image(this)"
+              alt="t1"
+            />
+            <img
+              src="img/state_images/junagadh/hotel_images/girnar2.webp"
+              onclick="change_Image(this)"
+              alt="t2"
+            />
+            <img
+              src="img/state_images/junagadh/hotel_images/girnar3.jpg"
+              onclick="change_Image(this)"
+              alt="t3"
+            />
+          </div>
+        </div>
+        <div class="Room_Info">
+          <div class="parent_facility">
+            <div class="facility1">
+              <div class="features">
+                <h4>Features</h4>
+                <span>Room size: 260 sq ft</span>
+                <span>Balcony</span>
+                <span>Free Wi-Fi</span>
+                <span>Air conditioning</span>
+                <span>Daily HouseKeeping</span>
+              </div>
+              <div class="entertainment">
+                <h4>Entertainment</h4>
+                <span>Free Wi-Fi In All Rooms</span>
+                <span>Pool Facilities</span>
+                <span>Telephone</span>
+                <span>Satellite/Cable Channels</span>
+              </div>
+              <div class="security_measures">
+                <h4>Safety And Security Measure</h4>
+                <span>Locker</span>
+                <span>Safety and Security Features</span>
+                <span>Smoke Detector</span>
+              </div>
+            </div>
+            <div class="facility2">
+              <div class="comforts">
+                <h4>Comforts</h4>
+                <span>Air conditioning</span>
+                <span>Alarm Clock</span>
+                <span>Hand Sanitizer</span>
+                <span>Socket Near the Bed</span>
+                <span>Slippers</span>
+              </div>
+              <div class="clothing">
+                <h4>Clothing</h4>
+                <span>Clothes Dryer</span>
+                <span>Laundry Services</span>
+                <span>Ironing Facilities</span>
+                <span>Sewing Kit</span>
+              </div>
+              <div class="room-link">
+                <a href="booking.html">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="footer">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <div class="social">
+                <a href="">
+                  <li class="fa fa-instagram"></li>
+                </a>
+                <a href="">
+                  <li class="fa fa-twitter"></li>
+                </a>
+                <a href="">
+                  <li class="fa fa-facebook-f"></li>
+                </a>
+              </div>
+            </div>
+            <div class="col-12">
+              <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Terms</a></li>
+                <li><a href="">Contact</a></li>
+              </ul>
+            </div>
+            <div class="col-12">
+              <p>
+                Copyright &#169; <a href="#">Monani Jenil</a> All Rights
+                Reserved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section End -->
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- Vendor JavaScript File -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/jquery/jquery-migrate.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/easing/easing.min.js"></script>
+    <script src="vendor/stickyjs/sticky.js"></script>
+    <script src="vendor/superfish/hoverIntent.js"></script>
+    <script src="vendor/superfish/superfish.min.js"></script>
+    <script src="vendor/wow/wow.min.js"></script>
+    <script src="vendor/slick/slick.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="vendor/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Booking Javascript File -->
+    <script src="js/booking.js"></script>
+    <script src="js/jqBootstrapValidation.min.js"></script>
+
+    <!-- Main Javascript File -->
+    <script src="js/main.js"></script>
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/jquery/jquery-migrate.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/easing/easing.min.js"></script>
+    <script src="vendor/stickyjs/sticky.js"></script>
+    <script src="vendor/superfish/hoverIntent.js"></script>
+    <script src="vendor/superfish/superfish.min.js"></script>
+    <script src="vendor/wow/wow.min.js"></script>
+    <script src="vendor/slick/slick.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="vendor/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Booking Javascript File -->
+    <script src="js/booking.js"></script>
+    <script src="js/jqBootstrapValidation.min.js"></script>
+
+    <!-- Main Javascript File -->
+    <script src="js/main.js"></script>
+    <script>
+      function change_Image(thumbnail) {
+        const mainImage =
+          document.getElementById(
+            "MainImage"
+          ); /*always write id in single quote MostImp*/
+        mainImage.src = thumbnail.src;
+      }
+    </script>
+  </body>
+</html>

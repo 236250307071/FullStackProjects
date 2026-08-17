@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>Tour Xplore</title>
+  <link href="../img/Main_favicon-32x32.png" rel="icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .main_container {
+      display: flex;
+      height: 100vh;
+      width: 95vw;
+      align-items: center;
+      flex-direction: column;
+      gap: 4vw;
+      margin-top: 5vw;
+    }
+
+    .head_cont {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2vw;
+    }
+
+    .body_cont {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input_combo {
+      display: flex;
+      flex-direction: column;
+      gap: 2vh;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 3vw;
+    }
+
+    .two_inputs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10vw;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2vw;
+    }
+
+    .btn button {
+      width: 12vw;
+      border-radius: 2vh;
+      height: 5.2vh;
+      font-weight: 700;
+      color: black;
+    }
+
+    .btn button:hover {
+      box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+      cursor: pointer;
+    }
+
+    input {
+      padding-left: 1vh;
+      height: 5.6vh;
+      width: 20vw;
+      border-radius: 0.8vh;
+    }
+
+    ul {
+      list-style-type: none;
+      display: flex;
+      gap: 2vw;
+      width: 50vw;
+      flex-wrap: wrap;
+
+    }
+
+    img {
+      width: 10vw;
+      height: 10vh;
+    }
+
+    .img_list {
+      display: flex;
+      flex-direction: column;
+      gap: 2vw;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main_container">
+    <div class="head_cont">
+      <h1 style="color: blue;">Category</h1>
+      <h2 style="color: green;">Add New Category</h2>
+    </div>
+    <div class="body_cont">
+      <form id="categoryForm" enctype="multipart/form-data">
+        <div class="two_inputs">
+          <div class="input_combo">
+            <label for="cat_name">Category Name</label>
+            <input type="text" name="cat_name" id="cat_name" placeholder="Category Name" required />
+          </div>
+          <div class="input_combo">
+            <label for="cat_img">Category Image</label>
+            <input type="file" name="cat_img" id="cat_img" accept="image/*" required />
+          </div>
+        </div>
+        <div class="btn">
+          <button type="submit">Add Category</button>
+        </div>
+      </form>
+      <div class="img_list">
+        <h2>Categories:</h2>
+        <ul id="categoryList"></ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    async function loadCategories() {
+      const res = await fetch("/api/categories");
+      const categories = await res.json();
+
+
+      const catList = document.getElementById("categoryList");
+      categories.forEach(cat => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <h3>${cat.cat_name}</h3><br>
+          ${cat.cat_img ? `<img src="/uploads/${cat.cat_img}">` : "No Image"}
+        `;
+        catList.appendChild(li);
+      });
+    }
+
+
+    document.getElementById("categoryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = document.getElementById("categoryForm");
+      const formData = new FormData(form);
+      await fetch("/api/categories", {
+        method: "POST",
+        body: formData
+      });
+      form.reset();
+    });
+
+
+    loadCategories();
+  </script>
+</body>
+
+</html>

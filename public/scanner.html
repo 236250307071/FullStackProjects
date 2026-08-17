@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Xplore - Payment</title>
+  <link href="img/favicon.ico" rel="icon">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .main_container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    button {
+      background: #00CED1;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px 0;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #00b5b8;
+      transform: scale(1.05);
+    }
+
+    #qrOutput {
+      margin-top: 20px;
+    }
+
+    #qrOutput a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="main_container">
+    <h2>Proceed to Payment</h2>
+    <button id="generateBtn">Get QR</button>
+    <div id="qrOutput">
+      <a href="home.html">
+        <button type="button" onclick="alertbox1()">Cancel Payment</button>
+      </a>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+  <script>
+    function alertbox1() {
+      alert("Payment Has Been Cancelled !!");
+    }
+  </script>
+</body>
+
+</html>

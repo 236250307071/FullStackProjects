@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Tour Xplore</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicons -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,700|Raleway:100,200,300,400,500,600,700,800,900"
+        rel="stylesheet">
+
+    <!-- Vendor CSS File -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="vendor/slick/slick.css" rel="stylesheet">
+    <link href="vendor/slick/slick-theme.css" rel="stylesheet">
+    <link href="vendor/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Main Stylesheet File -->
+    <link href="css/hover-style.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .phone:hover {
+            position: absolute !important;
+            /* !important means this effect will only for this page */
+            color: #00CED1;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .pop_up {
+            list-style-type: none;
+            border: 2px solid black;
+            border-radius: 12%;
+            border-width: 0.8vh;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .pop_up li a {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px 10px;
+            color: black;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .pop_up li a:hover {
+            background-color: black;
+            color: #00CED1;
+        }
+
+        .no-popup .pop_up {
+            display: none !important;
+        }
+
+        .phone .pop_up {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 10%;
+            background: white;
+            z-index: 100;
+        }
+
+        .phone:hover .pop_up {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section Start -->
+    <header id="header">
+        <a href="home.html" class="logo"><img src="img/final_logo.png" alt="logo" height="100px" width="200px"></a>
+        <div class="phone"><i class="fa fa-user"></i>User
+            <ul class="pop_up">
+                <li>
+                    <a href="index.html">Login</a>
+                </li>
+                <li>
+                    <a href="sign_up.html">LogOut</a>
+                </li>
+            </ul>
+        </div>
+        <div class="mobile-menu-btn"><i class="fa fa-bars"></i></div>
+        <nav class="main-menu top-menu">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="active"><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- Contact Section Start -->
+    <div id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: black;">Contact Us</h2>
+                <h5 style="margin-top: -1vh; color: rgba(0, 0, 0, 0.815);">
+                    We are here to help you travel better
+                </h5>
+                <p style="font-weight: 500;font-size: x-large; line-height: 1.5;margin-top: 2vh;">Whether you have a
+                    question about a booking, need help planning your trip,
+                    or just want to share your feedback — we would love to hear from you!</p>
+            </div>
+            <ul style="list-style-type: none;">
+                <li style="font-weight: 550; font-size: large;color: #00CED1; font-size: xx-large; ">Customer Support
+                </li>
+                <li style="height: 2vh;"></li>
+                <li style="font-size: x-large;margin-bottom: 2vh;">Have a question or need assistance? Our support team
+                    is available 24/7.</li>
+
+                <li style="font-size: 1.3vw;"><b>Phone:</b> +91 9494949494</li>
+                <li style="font-size: 1.3vw;"><b>Whatsapp:</b> +91 9494949495</li>
+
+
+                <li style="font-weight: 550; font-size: large;color: #00CED1; font-size: xx-large; margin-top: 3vh;">
+                    Email Us</li>
+
+                <li style="font-size: x-large;margin-bottom: 2vh;margin-top: 1vh;"> For general inquiries, partnerships,
+                    or support, drop us an email anytime:</li>
+                <li style="font-size: 1.3vw;"><b>Support:</b> support@tourxplore.com</li>
+                <li style="font-size: 1.3vw;"><b>Partnerships:</b>partners@tourxplore.com</li>
+                <li style="font-size: 1.3vw;"><b>Feedback:</b> feedback@tourxplore.com</li>
+
+
+                <li style="font-weight: 550; font-size: large;color: #00CED1; font-size: xx-large;margin-top: 3.5vh;">
+                    Headquarters</li>
+                <img style="background-color: rgb(196, 194, 194); margin-top: 2vh; object-fit: cover;height: 12vh; width: 20vw;"
+                    src="img/final_logo.png " alt="logo">
+                <li style="font-size: 1.3vw;">Kalyanji Chowk Near Chandi Bazaar </li>
+                <li style="font-size: 1.3vw;">Jamnagar Gujarat India</li>
+            </ul>
+
+        </div>
+        <div style="display:  flex;align-items: center;flex-direction: column;">
+            <div>
+                <p style="display: flex; justify-content: center;color: #00CED1;font-weight: bold; font-size: x-large;">
+                    Let's connect</p>
+                <p style="font-size: larger;">Follow Us For Travel Inspiration, updates, and Special deals :</p>
+                <p style="font-size: larger;">Instagram | Facebook | Twitter | YouTube - <b>@tourXplore</b></p>
+            </div>
+        </div>
+        <div style="display: flex;flex-direction: column;align-items: center;margin-top: 
+        3vh;">
+            <p style="font-size: 1.5vw; color: rgb(255, 97, 123); font-weight: bold;">Your Journey Matters To Us</p>
+            <p style="font-size: 1.2vw;font-weight: 600;">We are committed to making your travel experience </p>
+            <p style="font-size: 1.2vw;font-weight: 600;">smooth, memorable, and stress-free.</p>
+        </div>
+    </div>
+    <!-- Contact Section End -->
+
+    <!-- Footer Section Start -->
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="social">
+                        <a href="">
+                            <li class="fa fa-instagram"></li>
+                        </a>
+                        <a href="">
+                            <li class="fa fa-twitter"></li>
+                        </a>
+                        <a href="">
+                            <li class="fa fa-facebook-f"></li>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <ul>
+                        <li><a href="">Home</a></li>
+                        <li><a href="">About</a></li>
+                        <li><a href="">Terms</a></li>
+                        <li><a href="">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12">
+                    <p>Copyright &#169; Monani Jenil</a></p>
+                    <p> All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer Section End -->
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- Vendor JavaScript File -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/jquery/jquery-migrate.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/easing/easing.min.js"></script>
+    <script src="vendor/stickyjs/sticky.js"></script>
+    <script src="vendor/superfish/hoverIntent.js"></script>
+    <script src="vendor/superfish/superfish.min.js"></script>
+    <script src="vendor/wow/wow.min.js"></script>
+    <script src="vendor/slick/slick.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment.min.js"></script>
+    <script src="vendor/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="vendor/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="js/jqBootstrapValidation.min.js"></script>
+    <script src="js/contact.js"></script>
+
+    <!-- Main Javascript File -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

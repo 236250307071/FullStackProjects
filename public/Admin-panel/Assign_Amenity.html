@@ -1,0 +1,289 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  
+    <title>Tour Xplore</title>
+    <link href="img/Main_favicon-32x32.png" rel="icon">
+  <style>
+    select {
+      width: 20vw;
+      height: 5.6vh;
+      border-radius: 0.8vh;
+      padding-left: 0.5vh;
+    }
+
+    .main {
+      display: flex;
+      /* justify-content: center; */
+      width: 100vw;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      gap: 10vh;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* height: 5vh; */
+      font-size: 100%;
+    }
+
+    .btn button {
+      width: 12vw;
+      border-radius: 2vh;
+      height: 5.2vh;
+      font-weight: 700;
+      color: black;
+    }
+
+    .btn button:hover {
+      box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+      cursor: pointer;
+    }
+
+    .input_combo {
+      display: flex;
+      flex-direction: column;
+      gap: 1vh;
+    }
+
+    .two_input {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      gap: 10vw;
+      flex-wrap: wrap;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .head_cont {
+      display: flex;
+      margin-top: 10vh;
+      font-weight: bolder;
+    }
+
+    .body_cont {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 70%;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 5vh;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main">
+    <div class="head_cont">
+      <h2>Assign Amenity to Hotel</h2>
+    </div>
+    <div class="body_cont">
+      <form id="assignAmenityForm">
+        <div class="two_input">
+          <div class="input_combo">
+
+            <label>Select Hotel</label>
+            <select id="hotel_id" name="hotel_id" required>
+              <option value="">-- Select Hotel --</option>
+            </select>
+          </div>
+          <div class="input_combo">
+            <label>Select Amenity</label>
+            <select id="amenity_id" name="amenity_id" required>
+              <option value="">-- Select Amenity --</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn">
+          <button type="submit">Assign Amenity</button>
+        </div>
+      </form>
+    </div>
+    <div class="msg_container">
+      <p id="message"></p>
+    </div>
+  </div>
+  <script>
+    function loadCategories() {
+      fetch("/api/hotels")
+        .then(response => response.json())
+        .then(hotel => {
+          const select = document.getElementById("hotel_id");
+          hotel.forEach(Hotel => {
+            const opt = document.createElement("option");
+            opt.value = Hotel.id;
+            opt.textContent = Hotel.name;
+            console.log(opt);
+            select.appendChild(opt);
+          });
+        })
+        .catch(error => {
+          console.error("Failed to load Hotels:", error);
+        });
+      fetch("/api/amenities")
+        .then(response => response.json())
+        .then(hotel => {
+          const select = document.getElementById("amenity_id");
+          hotel.forEach(Hotel => {
+            const opt = document.createElement("option");
+            opt.value = Hotel.id;
+            opt.textContent = Hotel.name;
+            select.appendChild(opt);
+          });
+        })
+        .catch(error => {
+          console.error("Failed to load amenities:", error);
+        });
+    }
+
+    document.getElementById("assignAmenityForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = document.getElementById("assignAmenityForm");
+      const formData = new FormData(form);
+      await fetch("/api/hotelamenities", {
+        method: "POST",
+        body: formData
+      });
+      form.reset();
+      // loadCategories();
+    });
+
+
+    document.addEventListener("DOMContentLoaded", loadCategories);
+  </script>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Add Hotel Amenity</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .main_cont {
+      display: flex;
+      width: 98vw;
+      align-items: center;
+      margin-top: 10vh;
+      gap: 7vh;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .two_input {
+      display: flex;
+      gap: 20vh;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn button {
+      width: 12vw;
+      border-radius: 2vh;
+      height: 5.2vh;
+      font-weight: 700;
+      color: black;
+    }
+
+    .btn button:hover {
+      box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+      cursor: pointer;
+    }
+
+    .input_combo {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8vh;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5vh;
+    }
+
+    input {
+      padding-left: 1vh;
+      height: 5.6vh;
+      width: 20vw;
+      border-radius: 0.8vh;
+    }
+
+    select {
+      width: 20vw;
+      height: 5.6vh;
+      border-radius: 0.8vh;
+      padding-left: 0.5vh;
+    }
+
+    .mesg_cont {
+      font-weight: bold;
+      font-size: 5vh;
+      /* margin-top: -10vh; */
+      color: green;
+      text-transform: capitalize;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main_cont">
+    <h1>Add Amenity to Hotel</h1>
+
+    <form id="addAmenityForm">
+      <div class="two_input">
+        <div class="input_combo">
+          <label for="hotelSelect">Hotel:</label>
+          <select id="hotelSelect" required>
+            <option value="">-- Select Hotel --</option>
+          </select>
+        </div>
+        <div class="input_combo">
+          <label for="amenitySelect">Amenity:</label>
+          <select id="amenitySelect" required>
+            <option value="">-- Select Amenity --</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn">
+        <button type="submit">Add Amenity</button>
+      </div>
+    </form>
+    <div class="mesg_cont">
+      <p id="message"></p>
+    </div>
+  </div>
+  <script src="amenities.js"></script>
+</body>
+
+</html>

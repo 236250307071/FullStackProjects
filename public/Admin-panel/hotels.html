@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Hotels</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .main {
+      display: flex;
+      /* justify-content: center; */
+      width: 100vw;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      gap: 10vh;
+    }
+
+    .cont_head {
+      display: flex;
+      margin-top: 7vh;
+      font-weight: bolder;
+    }
+
+    .cont_body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .two_input {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10vw;
+      
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      gap: 6vh;
+    }
+
+    input {
+      padding-left: 1vh;
+      height: 5.6vh;
+      width: 20vw;
+      border-radius: 0.8vh;
+    }
+
+    select {
+      width: 20vw;
+      height: 5.6vh;
+      border-radius: 0.8vh;
+      padding-left: 0.5vh;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      font-size: 100%;
+      margin-top: -3vh;
+    }
+
+    .btn button {
+      width: 12vw;
+      border-radius: 2vh;
+      height: 5vh;
+      font-weight: 700;
+      color: black;
+    }
+
+    .btn button:hover {
+      box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+      cursor: pointer;
+    }
+
+    .input_combo {
+      display: flex;
+      flex-direction: column;
+      gap: 1vh;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main">
+    <div class="cont_head">
+      <h2>Add Hotel</h2>
+    </div>
+    <div class="cont_body">
+      <form id="hotelForm" enctype="multipart/form-data">
+        <div class="two_input">
+          <div class="input_combo">
+            <label for="Hotel_name">Hotel Name</label>
+            <input type="text" id="Hotel_name" name="name" placeholder="Hotel Name" required />
+          </div>
+          <div class="input_combo">
+            <label for="Hotel_Type">Hotel Type</label>
+            <input type="text" id="Hotel_Type" name="type" placeholder="Type" />
+          </div>
+        </div>
+        <div class="two_input">
+          <div class="input_combo">
+            <label for="Addr">Address</label>
+            <input type="text" name="address" id="Addr" placeholder="Address">
+          </div>
+          <div class="input_combo">
+            <label for="place_id">Select Place</label>
+            <select id="place_id" name="place_id" required>
+              <option value="">Select Place</option>
+            </select>
+          </div>
+        </div>
+        <div class="two_input">
+          <div class="input_combo">
+            <label for="cat_id">Select Category</label>
+            <select id="cat_id" name="cat_id" required>
+              <option value="">Select Category</option>
+            </select>
+          </div>
+          <div class="input_combo">
+            <label for="img">Select Image</label>
+            <input type="file" id="img" name="img" accept="image/*" />
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+          <img id="imgPreview" src="" alt="Image Preview" style="display:none; width: 13vw; margin-top: -2vh; " />
+        </div>
+        <div class="btn">
+          <button type="submit">Add Hotel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+
+</html>

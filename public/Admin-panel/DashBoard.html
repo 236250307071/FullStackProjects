@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tour Xplore</title>
+    <link href="../img/favicon.ico" rel="icon">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+        }
+
+        .header_main {
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(120deg, black);
+            height: 7vh;
+            width: 100vw;
+            box-shadow: 1vh 0.5vh 1vh 0.3vh grey;
+            color: gold;
+            font-weight: bolder;
+        }
+
+        .admin-text {
+            margin-left: 1vw;
+            font-weight: bold;
+            font-size: 1.5vw;
+        }
+
+        .list-items {
+            display: flex;
+            justify-content: end;
+        }
+
+        .list-items ul {
+            font-size: 2vw;
+            font-weight: bold;
+            list-style-type: none;
+            gap: 2vw;
+            display: flex;
+        }
+
+        .logout {
+            width: auto;
+            font-size: 1.19vw;
+            font-weight: bold;
+            margin-right: 2vw;
+        }
+
+        .main {
+            display: flex;
+        }
+
+        .main_items {
+            position: static;
+            left: 0;
+            display: flex;
+            height: 85.9vh;
+            width: 15vw;
+            background-color: skyblue;
+            color: black;
+            font-weight: bolder;
+            box-shadow: 1vh 0vh 1vh 0vh grey;
+            padding-left: 1vw;
+
+        }
+
+        .main_items ul {
+
+            display: flex;
+            flex-direction: column;
+            gap: 3vw;
+            font-weight: bold;
+            font-size: 1.3vw;
+            list-style-type: none;
+            padding-top: 2vw;
+
+        }
+
+        .main_items a {
+            color: black;
+        }
+
+        .main_box {
+            display: flex;
+            height: 10vh;
+            width: 90vw;
+            justify-content: space-evenly;
+            margin-top: 2vw;
+        }
+
+        #box1 {
+            height: 20vh;
+            width: 10vw;
+            background: linear-gradient(120deg, cyan, white);
+            border-radius: 20%;
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        #box2 {
+            height: 20vh;
+            width: 10vw;
+            background: linear-gradient(120deg, rgb(199, 106, 19), white);
+
+            border-radius: 20%;
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #box3 {
+            height: 20vh;
+            width: 10vw;
+            background: linear-gradient(120deg, rgb(89, 89, 236), white);
+            border-radius: 20%;
+
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #box4 {
+            height: 20vh;
+            width: 10vw;
+            background: linear-gradient(120deg, rgb(239, 88, 88), white);
+
+            border-radius: 20%;
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .foot_items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5vw;
+            height: 7vh;
+            background-color: black;
+            color: gold;
+            font-weight: bolder;
+            box-shadow: 1vh -0.5vh 1vh 0.3vh grey;
+            position: sticky;
+            bottom: 0;
+            left: 0;
+        }
+
+        .main_content {
+            gap: 10vw;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .chart {
+            width: 50vw;
+            height: 40vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header_main">
+            <div class="admin-text">
+                <img src="../img/final_logo.png" height="40vh" width="150vw" alt="">
+            </div>
+            <div class="list-items">
+                <ul>
+                    <li>DashBoard</li>
+                </ul>
+            </div>
+            <div class="logout">
+                <p>LogOut</p>
+            </div>
+        </div>
+    </header>
+    <Main>
+        <div class="main">
+            <div class="main_items">
+                <ul>
+                    <li><a href="main.html" target="master"><i class="fa fa-home" style="color: gold;"
+                                aria-hidden="true"></i>&emsp;Home </li></a>
+                    <li><a href="category.html" target="master"><i class="fa fa-th-large" style="color: gold;"
+                                aria-hidden="true"></i>&emsp;Category</li></a>
+                    <li><a href="places.html" target="master"><i class="fa fa-map-marker" style="color: gold;"
+                                aria-hidden="true"></i>&emsp;&nbsp;&nbsp;Places</li></a>
+                    <li><a href="rooms.html" target="master"><i class="fa fa-hotel" aria-hidden="true"
+                                style="color: gold;"></i>&emsp;Rooms</li></a>
+                    <li><a href="hotels.html" target="master"><i class="fa fa-hotel" aria-hidden="true"
+                                style="color: gold;"></i>&emsp;Hotels</li></a>
+                    <li><a href="amenities.html" target="master"><i class="fa fa-object-group" style="color: gold;"
+                                aria-hidden="true"></i>&emsp;Amenities</li></a>
+                    <li><a href="Assign_Amenity.html" target="master"><i class="fa fa-hotel" style="color: gold;"
+                                aria-hidden="true"></i>&emsp;Hotel Amenities</li></a>
+                    <li><a href="hotel_room.html" target="master"><i class="fa fa-hotel" style="color: gold;"
+                                aria-hidden="true"></i>&emsp;Hotel Room</li></a>
+
+                </ul>
+            </div>
+            <iframe src="main.html" name="master" frameborder="0" height="665px" width="1500px">
+
+            </iframe>
+        </div>
+    </Main>
+    <footer>
+        <div class="foot_items">
+            <p>All Rights Reserved</p>
+        </div>
+
+    </footer>
+</body>
+
+</html>

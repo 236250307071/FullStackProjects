@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Add Amenity</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .main_cont {
+      display: flex;
+      width: 98vw;
+      align-items: center;
+      margin-top: 10vh;
+      gap: 7vh;
+      height: 100vh;
+      flex-direction: column;
+    }
+    .two_input {
+      display: flex;
+      gap: 20vh;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn button {
+      width: 12vw;
+      border-radius: 2vh;
+      height: 5.2vh;
+      font-weight: 700;
+      color: black;
+    }
+    .btn button:hover {
+      box-shadow: 0.5vw 0.8vh 2vh 1vh rgb(189, 189, 189);
+      cursor: pointer;
+    }
+
+    .input_combo {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8vh;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5vh;
+    }
+     input {
+      padding-left: 1vh;
+      height: 5.6vh;
+      width: 20vw;
+      border-radius: 0.8vh;
+    }
+    .mesg_cont{
+      font-weight: bold;
+      font-size: 5vh;
+      /* margin-top: -10vh; */
+      color: green;
+      text-transform: capitalize;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main_cont">
+    <div class="head_cont">
+      <h2>Add Amenity</h2>
+    </div>
+    <div class="body_cont">
+      <form id="amenityForm">
+        <div class="two_input">
+          <div class="input_combo">
+            <label for="name">Amenity Name:</label> 
+            <input type="text" name="name" id="name" placeholder="Amenity Name" required>  
+          </div>
+          <div class="input_combo">
+            <label for="description">Amenity Description</label> 
+            <input name="description" id="description" placeholder="Amenity Description" type="text" required>
+          </div>
+        </div>
+        <div class="btn">
+          <button type="submit">Add Amenity</button>
+        </div>
+      </form>
+    </div>
+    <div class="mesg_cont">
+      <p id="message"></p>
+    </div>
+  </div>
+  <script>
+
+    document.getElementById("amenityForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+
+      fetch("http://localhost:3000/api/amenities", {
+        method: "POST",
+        body: formData
+      })
+        .then(response => {
+          if (!response.ok) throw new Error("Failed to add amenity");
+          return response.json();
+        })
+        .then(data => {
+          document.getElementById("message").textContent = "Amenity added successfully!";
+          document.getElementById("amenityForm").reset();
+        })
+        .catch(err => {
+          document.getElementById("message").textContent = "Error: " + err.message;
+        });
+    });
+  </script>
+</body>
+
+</html>

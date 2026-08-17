@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .header_main {
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(120deg, black);
+            height: 7vh;
+            width: 100vw;
+            box-shadow: 1vh 0.5vh 1vh 0.3vh grey;
+            color: gold;
+            font-weight: bolder;
+        }
+
+        .admin-text {
+            margin-left: 1vw;
+            font-weight: bold;
+            font-size: 1.5vw;
+        }
+
+        .list-items {
+            display: flex;
+            justify-content: end;
+        }
+
+        .list-items ul {
+            font-size: 2vw;
+            font-weight: bold;
+            list-style-type: none;
+            gap: 2vw;
+            display: flex;
+        }
+
+        .logout {
+            width: auto;
+            font-size: 1.19vw;
+            font-weight: bold;
+            margin-right: 2vw;
+        }
+
+        .main {
+            display: flex;
+        }
+
+        .main_items {
+            position: static;
+            left: 0;
+            display: flex;
+            height: 85.9vh;
+            width: 15vw;
+            background-color: skyblue;
+            color: black;
+            font-weight: bolder;
+            box-shadow: 1vh 0vh 1vh 0vh grey;
+            padding-left: 1vw;
+
+        }
+
+        .main_items ul {
+            display: flex;
+            flex-direction: column;
+            gap: 3vw;
+            font-weight: bold;
+            font-size: 1.3vw;
+            list-style-type: none;
+            padding-top: 2vw;
+        }
+
+        .main_box {
+            display: flex;
+            height: 10vh;
+            width: 90vw;
+            justify-content: space-evenly;
+            margin-top: 5vw;
+        }
+
+        #box1 {
+            height: 25vh;
+            width: 15vw;
+            background: linear-gradient(120deg, cyan, white);
+            border-radius: 20%;
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+
+
+        }
+
+        #box2 {
+            height: 25vh;
+            width: 15vw;
+            background: linear-gradient(120deg, rgb(199, 106, 19), white);
+
+            border-radius: 20%;
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        #box3 {
+            height: 25vh;
+            width: 15vw;
+            background: linear-gradient(120deg, rgb(89, 89, 236), white);
+            border-radius: 20%;
+
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        #box4 {
+            height: 25vh;
+            width: 15vw;
+            background: linear-gradient(120deg, rgb(239, 88, 88), white);
+
+            border-radius: 20%;
+            box-shadow: 0 1.1vw 2.2vw grey;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.7vw;
+            gap: 2vh;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .foot_items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5vw;
+            height: 7vh;
+            background-color: black;
+            color: gold;
+            font-weight: bolder;
+            box-shadow: 1vh -0.5vh 1vh 0.3vh grey;
+            position: sticky;
+            bottom: 0;
+            left: 0;
+        }
+
+        .main_content {
+            gap:15vw;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .chart {
+            width: 45vw;
+            height: 30vh;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main_content">
+        <div class="main_box">
+            <div id="box1">
+                <p>Users</p>
+                <p>2</p>
+            </div>
+            <div id="box2">
+                <p>Category</p>
+                <p>6</p>
+            </div>
+            <div id="box3">
+                <p>Hotels</p>
+                <p>12</p>
+            </div>
+            <div id="box4">
+                <p>Visitors</p>
+                <p>10</p>
+            </div>
+        </div>
+        <div class="chart">
+            <canvas id="myChart" style="width: 100%;"></canvas>
+        </div>
+    </div>
+    <script>
+        var xValues = ["Users", "Category", "Hotels", "Visitors"];
+        var yValues = [2, 6, 12, 10];
+        var barColors = ["lightgreen", "skyblue", "violet", "orange"];
+        new Chart("myChart", {
+            type: "bar",
+            data: {
+                labels: xValues,
+                datasets: [
+                    {
+                        backgroundColor: barColors,
+                        data: yValues,
+                    },
+
+                ],
+            },
+            options: {
+                legend: { display: false },
+            },
+        });
+    </script>
+</body>
+
+</html>

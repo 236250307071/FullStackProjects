@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tour Xplore</title>
+
+    <!-- Favicons -->
+
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,700|Raleway:100,200,300,400,500,600,700,800,900"
+        rel="stylesheet" />
+    <style>
+        body {
+            background-image: url(img/background_login/Main.jpg);
+            object-fit: contain;
+            height: 100%;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            /* background-position: ; */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Raleway", serif;
+        }
+
+        .main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .login_form {
+            border: 1vw ridge color-mix(in srgb, black 25%, #00CED1 75%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /*in flex direction column row will become column and column will become row so give property as per it is for justify content center give alignitem center*/
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(211, 211, 211, 0), rgba(0, 0, 0, 0));
+            /* background-color: #E0F7FA; */
+            height: auto;
+            width: 30vw;
+            border-radius: 4vh;
+            padding-bottom: 2vh;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            gap: 2vh;
+            height: fit-content;
+            width: fit-content;
+            align-items: center;
+            margin-top: 5vh;
+        }
+
+        .header span {
+            color: white;
+            font-size: 6vh;
+            font-weight: bold;
+        }
+
+        .fbody {
+            display: flex;
+        }
+
+        .Username {
+            margin-top: 3vh;
+        }
+
+        .Password {
+            margin-top: 3vh;
+        }
+
+        .Name {
+            margin-top: 3vh;
+        }
+
+        .City {
+            margin-top: 3vh;
+        }
+
+        input {
+            width: 20vw;
+            height: 6vh;
+            border-radius: 4vh;
+            font-family: "Raleway";
+            font-size: 1.2vw;
+        }
+
+        input::placeholder {
+            font-family: "Raleway";
+            font-size: 1.1vw;
+            font-weight: 600;
+        }
+
+        .sign_up_btn {
+            margin-top: 3vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .forget_passwd {
+            display: flex;
+            margin-top: 2.5vh;
+            font-size: 2.5vh;
+        }
+
+        .forget_passwd a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+        }
+
+        .sign_up {
+            margin-top: 2vh;
+            color: white;
+        }
+
+        .sign_up a {
+            text-decoration: none;
+            color: rgb(214, 107, 107);
+            font-weight: 800;
+            font-size: 2.3vh;
+        }
+
+        .sign_up span {
+            font-size: 2.3vh;
+            font-weight: 700;
+
+            /* padding-bottom: 2vh; */
+        }
+
+        .logo img {
+            height: 5vh;
+            width: 9vw;
+        }
+
+        .login_btn {
+            padding: 0.5vw;
+            border-radius: 14%;
+            width: 5vw;
+            font-size: 1.2vw;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="login_form">
+            <div class="header">
+                <div class="logo"
+                    style="background-color: black; border-radius: 1vw; box-shadow: 0vh 0vh 0.5vh 0.5vh rgb(149, 149, 149); padding-left: 2vh;padding-top: 1vh;">
+                    <img src="img/final_logo.png" alt="" />
+                </div>
+                <div class="text">
+                    <span style="color: black; font-style: italic; font-size: 1.8vw;">Sign Up</span>
+                </div>
+            </div>
+            <div class="fbody">
+                <form id="signup-form" method="post" name="form_name">
+                    <div class="Name">
+                        <input type="text" id="name" name="name" placeholder="Username" style="padding-left: 1vw"
+                            required />
+                    </div>
+                    <div class="Username">
+                        <input type="email" id="email" name="email" placeholder="Email" style="padding-left: 1vw"
+                            required />
+                    </div>
+                    <div class="Password">
+                        <input type="password" id="passwd" name="password" placeholder="Password"
+                            style="padding-left: 1vw" required />
+                    </div>
+
+                    <div class="City">
+                        <input type="text" id="city" name="city" placeholder="City" style="padding-left: 1vw"
+                            required />
+                    </div>
+                    <div class="sign_up_btn">
+                        
+                            <button type="submit" onclick="ref()"
+                                style="padding: 1.5vh 5vh; border-radius: 4vh; background-color: black; font-size: 2.5vh; color: white; font-weight: bold; cursor: pointer;">Sign
+                                Up</button>
+                        
+                    </div>
+                </form>
+            </div>
+            <div id="signup-msg" style="font-size: 1.5vw; color: red;font-weight: bold;"></div>
+            <div class="sign_up">
+                <span style="color:black;">If Already Registered?&nbsp;</span><a href="index.html"
+                    style="color: brown;">Sign In</a>
+            </div>
+        </div>
+    </div>
+    <script>
+   function ref(){
+        window.location.href = "index.html";
+    }
+</script>
+    <script src="script.js">
+
+        // in php we use the isset function for taking value from form and printing in that page 
+        // like that only in javascript it is taken by doucment.getelemenetbyid or class like below mimp things
+
+        // function show(){
+        //    const email = document.getElementById("email").value;
+        //    const passwd = document.getElementById("passwd").value;
+        //    alert(`${email} ${passwd}`);
+        // }
+    </script>
+</body>
+
+</html>
